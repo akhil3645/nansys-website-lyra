@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import CircuitBackground from "./svg/CircuitBackground";
+import DataFlowAnimation from "./svg/DataFlowAnimation";
 
 const layers = [
   {
@@ -150,73 +151,21 @@ export default function InfrastructureOverview() {
           transition={{ duration: 0.7, delay: 0.3 }}
           className="mt-16 border border-border p-8 bg-white relative z-10"
         >
-          <div className="flex items-center gap-2 mb-6">
+          <div className="flex items-center justify-between mb-6">
             <span className="text-[12px] font-mono font-medium tracking-widest uppercase text-text-secondary">
               Data Flow Topology
             </span>
+            <div className="flex items-center gap-2">
+              <motion.div
+                className="w-2 h-2 bg-green-500"
+                animate={{ opacity: [1, 0.3, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              />
+              <span className="text-[12px] font-mono text-green-600">LIVE</span>
+            </div>
           </div>
 
-          <svg
-            viewBox="0 0 1000 120"
-            className="w-full h-auto"
-            preserveAspectRatio="xMidYMid meet"
-          >
-            {/* Flow boxes */}
-            {[
-              { x: 0, label: "Sources", sub: "200+" },
-              { x: 220, label: "Ingestion", sub: "Layer 01" },
-              { x: 440, label: "Compute", sub: "Layer 02" },
-              { x: 660, label: "Decision", sub: "Layer 03" },
-              { x: 880, label: "Output", sub: "Layer 04" },
-            ].map((box, i) => (
-              <g key={box.label}>
-                <rect
-                  x={box.x}
-                  y="20"
-                  width="100"
-                  height="80"
-                  fill="none"
-                  stroke="#E5E7EB"
-                  strokeWidth="1"
-                />
-                <text
-                  x={box.x + 50}
-                  y="55"
-                  textAnchor="middle"
-                  className="text-[13px] font-semibold"
-                  fill="#0F1115"
-                >
-                  {box.label}
-                </text>
-                <text
-                  x={box.x + 50}
-                  y="75"
-                  textAnchor="middle"
-                  className="text-[12px] font-mono"
-                  fill="#5B616E"
-                >
-                  {box.sub}
-                </text>
-                {i < 4 && (
-                  <line
-                    x1={box.x + 100}
-                    y1="60"
-                    x2={box.x + 220}
-                    y2="60"
-                    stroke="#E5E7EB"
-                    strokeWidth="1"
-                    strokeDasharray="4 4"
-                  />
-                )}
-                {i < 4 && (
-                  <polygon
-                    points={`${box.x + 215},55 ${box.x + 220},60 ${box.x + 215},65`}
-                    fill="#FE5038"
-                  />
-                )}
-              </g>
-            ))}
-          </svg>
+          <DataFlowAnimation />
         </motion.div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import AbstractPulseField from "./svg/AbstractPulseField";
 
 const controls = [
   {
@@ -80,8 +81,13 @@ const controls = [
 
 export default function EnterpriseControls() {
   return (
-    <section id="enterprise" className="relative border-b border-border">
-      <div className="max-w-[1200px] mx-auto px-6 py-[120px]">
+    <section id="enterprise" className="relative border-b border-border overflow-hidden">
+      {/* Abstract background animation */}
+      <div className="absolute right-[-60px] bottom-[-60px] w-[480px] h-[480px] pointer-events-none opacity-50">
+        <AbstractPulseField />
+      </div>
+
+      <div className="relative max-w-[1200px] mx-auto px-6 py-[120px]">
         {/* Section Header */}
         <div className="max-w-[600px] mb-20">
           <motion.div

@@ -1,11 +1,17 @@
 "use client";
 
 import { motion } from "framer-motion";
+import GeometricCTAAnimation from "./svg/GeometricCTAAnimation";
 
 export default function FinalCTA() {
   return (
-    <section id="cta" className="relative border-b border-border">
-      <div className="max-w-[1200px] mx-auto px-6 py-[120px]">
+    <section id="cta" className="relative border-b border-border overflow-hidden">
+      {/* Background geometric animation */}
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] opacity-[0.06] pointer-events-none">
+        <GeometricCTAAnimation />
+      </div>
+
+      <div className="relative max-w-[1200px] mx-auto px-6 py-[120px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           {/* Left: CTA content */}
           <div className="lg:col-span-7">

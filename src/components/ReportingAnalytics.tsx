@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import NodeLinkBackground from "./svg/NodeLinkBackground";
+import AbstractWaveGrid from "./svg/AbstractWaveGrid";
 
 const reportFeatures = [
   {
@@ -28,8 +28,11 @@ const reportFeatures = [
 
 export default function ReportingAnalytics() {
   return (
-    <section id="analytics" className="relative bg-bg-alt border-b border-border">
-      <NodeLinkBackground />
+    <section id="analytics" className="relative bg-bg-alt border-b border-border overflow-hidden">
+      {/* Abstract background animation */}
+      <div className="absolute right-[-50px] top-[40px] w-[550px] h-[400px] pointer-events-none opacity-70">
+        <AbstractWaveGrid />
+      </div>
 
       <div className="relative max-w-[1200px] mx-auto px-6 py-[120px]">
         {/* Section Header */}
@@ -72,7 +75,7 @@ export default function ReportingAnalytics() {
         </div>
 
         {/* Split: Features + Mock UI */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 relative z-10">
           {/* Features */}
           <div className="lg:col-span-5 border border-border bg-white">
             {reportFeatures.map((feature, i) => (

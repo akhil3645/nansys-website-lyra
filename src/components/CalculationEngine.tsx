@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import AbstractOrbit from "./svg/AbstractOrbit";
 
 const steps = [
   {
@@ -44,8 +45,13 @@ const benchmarks = [
 
 export default function CalculationEngine() {
   return (
-    <section id="engine" className="relative bg-bg-alt border-b border-border">
-      <div className="max-w-[1200px] mx-auto px-6 py-[120px]">
+    <section id="engine" className="relative bg-bg-alt border-b border-border overflow-hidden">
+      {/* Abstract background animation */}
+      <div className="absolute right-[-100px] top-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none opacity-60">
+        <AbstractOrbit />
+      </div>
+
+      <div className="relative max-w-[1200px] mx-auto px-6 py-[120px]">
         {/* Section Header */}
         <div className="max-w-[600px] mb-20">
           <motion.div
@@ -86,7 +92,7 @@ export default function CalculationEngine() {
         </div>
 
         {/* Flow Diagram: Input → Processing → Output */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-border bg-white">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-border bg-white relative z-10">
           {steps.map((step, i) => (
             <motion.div
               key={step.phase}
@@ -145,7 +151,7 @@ export default function CalculationEngine() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-16 grid grid-cols-2 md:grid-cols-4 border border-border bg-white"
+          className="mt-16 grid grid-cols-2 md:grid-cols-4 border border-border bg-white relative z-10"
         >
           {benchmarks.map((b, i) => (
             <div
