@@ -138,7 +138,7 @@ export default function EnterpriseControls() {
                 {control.title}
               </h3>
 
-              <p className="text-[13px] leading-[1.65] text-text-secondary mb-5">
+              <p className="text-[14px] leading-[1.65] text-text-secondary mb-5">
                 {control.description}
               </p>
 
@@ -146,7 +146,7 @@ export default function EnterpriseControls() {
                 {control.specs.map((spec) => (
                   <span
                     key={spec}
-                    className="text-[10px] font-mono px-2 py-0.5 border border-border text-text-secondary"
+                    className="text-[12px] font-mono px-2 py-0.5 border border-border text-text-secondary"
                   >
                     {spec}
                   </span>

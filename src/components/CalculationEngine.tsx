@@ -103,7 +103,7 @@ export default function CalculationEngine() {
                 <span className="w-8 h-8 border border-accent text-accent text-[12px] font-mono font-medium flex items-center justify-center">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-[11px] font-mono tracking-widest uppercase text-accent">
+                <span className="text-[12px] font-mono tracking-widest uppercase text-accent">
                   {step.phase}
                 </span>
               </div>
@@ -116,7 +116,7 @@ export default function CalculationEngine() {
                 {step.items.map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <div className="w-1 h-1 bg-accent mt-2 shrink-0" />
-                    <span className="text-[14px] leading-[1.5] text-text-secondary">
+                    <span className="text-[15px] leading-[1.5] text-text-secondary">
                       {item}
                     </span>
                   </li>
@@ -154,7 +154,7 @@ export default function CalculationEngine() {
                 i < 3 ? "border-r border-border" : ""
               }`}
             >
-              <p className="text-[10px] font-mono uppercase tracking-wider text-text-secondary mb-2">
+              <p className="text-[12px] font-mono uppercase tracking-wider text-text-secondary mb-2">
                 {b.metric}
               </p>
               <p className="text-[28px] font-bold tracking-tight text-text-primary">

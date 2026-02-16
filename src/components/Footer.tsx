@@ -62,7 +62,7 @@ export default function Footer() {
           {/* Link columns */}
           {footerLinks.map((group) => (
             <div key={group.heading} className="md:col-span-2">
-              <h4 className="text-[11px] font-mono font-medium tracking-widest uppercase text-[#8B8F99] mb-4">
+              <h4 className="text-[12px] font-mono font-medium tracking-widest uppercase text-[#8B8F99] mb-4">
                 {group.heading}
               </h4>
               <ul className="space-y-2.5">
@@ -82,7 +82,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="md:col-span-2">
-            <h4 className="text-[11px] font-mono font-medium tracking-widest uppercase text-[#8B8F99] mb-4">
+            <h4 className="text-[12px] font-mono font-medium tracking-widest uppercase text-[#8B8F99] mb-4">
               Contact
             </h4>
             <ul className="space-y-2.5">

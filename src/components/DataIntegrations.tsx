@@ -90,7 +90,7 @@ export default function DataIntegrations() {
                 i < 3 ? "border-r border-border" : ""
               }`}
             >
-              <p className="text-[10px] font-mono uppercase tracking-wider text-text-secondary mb-2">
+              <p className="text-[12px] font-mono uppercase tracking-wider text-text-secondary mb-2">
                 {s.label}
               </p>
               <p className="text-[18px] font-bold tracking-tight text-text-primary">
@@ -113,14 +113,14 @@ export default function DataIntegrations() {
             >
               {/* Abstract icon */}
               <div className="w-8 h-8 border border-border flex items-center justify-center group-hover:border-accent transition-colors duration-200">
-                <span className="text-[10px] font-mono font-medium text-text-secondary group-hover:text-accent transition-colors duration-200">
+                <span className="text-[12px] font-mono font-medium text-text-secondary group-hover:text-accent transition-colors duration-200">
                   {integration.name.slice(0, 2).toUpperCase()}
                 </span>
               </div>
               <span className="text-[12px] font-medium text-text-primary text-center">
                 {integration.name}
               </span>
-              <span className="text-[10px] font-mono text-text-secondary">
+              <span className="text-[12px] font-mono text-text-secondary">
                 {integration.category}
               </span>
             </motion.div>
@@ -139,7 +139,7 @@ export default function DataIntegrations() {
             <p className="text-[14px] font-medium text-text-primary">
               Need a custom connector?
             </p>
-            <p className="text-[13px] text-text-secondary mt-1">
+            <p className="text-[14px] text-text-secondary mt-1">
               Build custom integrations using our SDK and REST API.
             </p>
           </div>

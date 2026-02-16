@@ -94,7 +94,7 @@ export default function ReportingAnalytics() {
                     {feature.title}
                   </h3>
                 </div>
-                <p className="text-[13px] leading-[1.65] text-text-secondary pl-3.5">
+                <p className="text-[14px] leading-[1.65] text-text-secondary pl-3.5">
                   {feature.description}
                 </p>
               </motion.div>
@@ -111,10 +111,10 @@ export default function ReportingAnalytics() {
           >
             {/* Report Header */}
             <div className="h-10 border-b border-border flex items-center px-4 justify-between">
-              <span className="text-[11px] font-mono font-medium text-text-secondary tracking-wide uppercase">
+              <span className="text-[12px] font-mono font-medium text-text-secondary tracking-wide uppercase">
                 Report Preview — Q4 Financial Analysis
               </span>
-              <span className="text-[10px] font-mono text-accent">
+              <span className="text-[12px] font-mono text-accent">
                 v2.4.1
               </span>
             </div>
@@ -132,13 +132,13 @@ export default function ReportingAnalytics() {
                     i < 2 ? "border-r border-border" : ""
                   }`}
                 >
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-text-secondary">
+                  <p className="text-[12px] font-mono uppercase tracking-wider text-text-secondary">
                     {stat.label}
                   </p>
                   <p className="mt-1 text-[24px] font-bold tracking-tight text-text-primary">
                     {stat.value}
                   </p>
-                  <p className="mt-0.5 text-[11px] font-mono text-accent">
+                  <p className="mt-0.5 text-[12px] font-mono text-accent">
                     {stat.change}
                   </p>
                 </div>
@@ -148,15 +148,15 @@ export default function ReportingAnalytics() {
             {/* Chart Area */}
             <div className="p-6 border-b border-border">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-text-secondary">
+                <span className="text-[12px] font-mono uppercase tracking-wider text-text-secondary">
                   Revenue Trend — 12 Months
                 </span>
                 <div className="flex gap-4">
-                  <span className="flex items-center gap-1.5 text-[10px] font-mono text-text-secondary">
+                  <span className="flex items-center gap-1.5 text-[12px] font-mono text-text-secondary">
                     <span className="w-3 h-[2px] bg-text-primary inline-block" />
                     Actual
                   </span>
-                  <span className="flex items-center gap-1.5 text-[10px] font-mono text-text-secondary">
+                  <span className="flex items-center gap-1.5 text-[12px] font-mono text-text-secondary">
                     <span className="w-3 h-[2px] bg-accent inline-block" />
                     Forecast
                   </span>
@@ -221,7 +221,7 @@ export default function ReportingAnalytics() {
                 {["Division", "Revenue", "Margin", "YoY"].map((h) => (
                   <span
                     key={h}
-                    className="text-[10px] font-mono uppercase text-text-secondary tracking-wider"
+                    className="text-[12px] font-mono uppercase text-text-secondary tracking-wider"
                   >
                     {h}
                   </span>

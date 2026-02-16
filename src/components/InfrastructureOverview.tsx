@@ -108,7 +108,7 @@ export default function InfrastructureOverview() {
               } ${i % 2 === 0 ? "md:border-r border-border" : ""}`}
             >
               <div className="flex items-center justify-between mb-5">
-                <span className="text-[11px] font-mono font-medium tracking-widest uppercase text-accent">
+                <span className="text-[12px] font-mono font-medium tracking-widest uppercase text-accent">
                   {layer.tag}
                 </span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -124,7 +124,7 @@ export default function InfrastructureOverview() {
                 {layer.label}
               </h3>
 
-              <p className="text-[14px] leading-[1.65] text-text-secondary mb-5">
+              <p className="text-[15px] leading-[1.65] text-text-secondary mb-5">
                 {layer.description}
               </p>
 
@@ -132,7 +132,7 @@ export default function InfrastructureOverview() {
                 {layer.specs.map((spec) => (
                   <span
                     key={spec}
-                    className="text-[11px] font-mono px-2.5 py-1 border border-border text-text-secondary"
+                    className="text-[12px] font-mono px-2.5 py-1 border border-border text-text-secondary"
                   >
                     {spec}
                   </span>
@@ -151,7 +151,7 @@ export default function InfrastructureOverview() {
           className="mt-16 border border-border p-8 bg-white relative z-10"
         >
           <div className="flex items-center gap-2 mb-6">
-            <span className="text-[11px] font-mono font-medium tracking-widest uppercase text-text-secondary">
+            <span className="text-[12px] font-mono font-medium tracking-widest uppercase text-text-secondary">
               Data Flow Topology
             </span>
           </div>
@@ -192,7 +192,7 @@ export default function InfrastructureOverview() {
                   x={box.x + 50}
                   y="75"
                   textAnchor="middle"
-                  className="text-[10px] font-mono"
+                  className="text-[12px] font-mono"
                   fill="#5B616E"
                 >
                   {box.sub}

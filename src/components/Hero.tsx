@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import GridBackground from "./svg/GridBackground";
+import DataPipelineAnimation from "./svg/DataPipelineAnimation";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -16,29 +17,15 @@ const fadeUp = {
   }),
 };
 
-const metrics = [
-  { label: "Processing Accuracy", value: "99.97%", trend: "+0.03%" },
-  { label: "Avg. Computation Time", value: "0.4s", trend: "-12ms" },
-  { label: "Data Sources Active", value: "2,847", trend: "+142" },
-  { label: "Reports Generated", value: "18.4K", trend: "+1.2K" },
-];
-
-const tableRows = [
-  { entity: "Revenue Model Q4", status: "Computed", delta: "+3.2%", time: "0.3s" },
-  { entity: "Cost Structure FY26", status: "Computed", delta: "-1.8%", time: "0.4s" },
-  { entity: "Margin Analysis", status: "Processing", delta: "—", time: "—" },
-  { entity: "Cash Flow Forecast", status: "Queued", delta: "—", time: "—" },
-];
-
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center border-b border-border overflow-hidden">
       <GridBackground />
 
       <div className="relative max-w-[1200px] mx-auto px-6 pt-28 pb-20 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left: Content */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <motion.div
               custom={0}
               variants={fadeUp}
@@ -114,125 +101,63 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right: Mock Interface */}
+          {/* Right: Data Pipeline Animation */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-            className="lg:col-span-6"
+            transition={{
+              duration: 0.9,
+              delay: 0.5,
+              ease: [0.25, 0.1, 0.25, 1] as const,
+            }}
+            className="lg:col-span-7"
           >
-            <div className="border border-border bg-white">
-              {/* Interface Header */}
-              <div className="h-10 border-b border-border flex items-center px-4 gap-3">
-                <div className="w-2 h-2 bg-accent" />
-                <span className="text-[11px] font-mono font-medium text-text-secondary tracking-wide uppercase">
-                  Analytical Dashboard — Live
-                </span>
-              </div>
-
-              {/* Metrics Row */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-border">
-                {metrics.map((m, i) => (
-                  <div
-                    key={m.label}
-                    className={`p-4 ${
-                      i < 3 ? "border-r border-border" : ""
-                    }`}
-                  >
-                    <p className="text-[10px] font-mono uppercase text-text-secondary tracking-wider">
-                      {m.label}
-                    </p>
-                    <p className="mt-1.5 text-[22px] font-bold tracking-tight text-text-primary">
-                      {m.value}
-                    </p>
-                    <p className="mt-1 text-[11px] font-mono text-accent">
-                      {m.trend}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Mini Chart Area */}
-              <div className="p-4 border-b border-border">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-mono uppercase text-text-secondary tracking-wider">
-                    Computation Throughput — 24H
+            <div className="border border-border bg-white relative">
+              {/* Header bar */}
+              <div className="h-10 border-b border-border flex items-center justify-between px-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-2 h-2 bg-accent" />
+                  <span className="text-[12px] font-mono font-medium text-text-secondary tracking-wide uppercase">
+                    Data Pipeline — Active
                   </span>
-                  <span className="text-[10px] font-mono text-accent">
+                </div>
+                <div className="flex items-center gap-2">
+                  <motion.div
+                    className="w-2 h-2 bg-green-500"
+                    animate={{ opacity: [1, 0.3, 1] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  />
+                  <span className="text-[12px] font-mono text-green-600">
                     LIVE
                   </span>
                 </div>
-                <svg
-                  viewBox="0 0 600 80"
-                  className="w-full h-16"
-                  preserveAspectRatio="none"
-                >
-                  {/* Bar chart */}
-                  {Array.from({ length: 24 }).map((_, i) => {
-                    const h = 20 + Math.sin(i * 0.8) * 15 + Math.random() * 20;
-                    return (
-                      <rect
-                        key={i}
-                        x={i * 25 + 2}
-                        y={80 - h}
-                        width="20"
-                        height={h}
-                        fill={i === 23 ? "#FE5038" : "#E5E7EB"}
-                      />
-                    );
-                  })}
-                </svg>
               </div>
 
-              {/* Table */}
-              <div>
-                <div className="grid grid-cols-4 px-4 py-2 border-b border-border">
-                  {["Entity", "Status", "Delta", "Time"].map((h) => (
-                    <span
-                      key={h}
-                      className="text-[10px] font-mono uppercase text-text-secondary tracking-wider"
-                    >
-                      {h}
-                    </span>
-                  ))}
-                </div>
-                {tableRows.map((row, i) => (
+              {/* Pipeline visualization */}
+              <div className="p-4 h-[420px]">
+                <DataPipelineAnimation />
+              </div>
+
+              {/* Bottom stats bar */}
+              <div className="grid grid-cols-4 border-t border-border">
+                {[
+                  { label: "Throughput", value: "1.2M/s" },
+                  { label: "Latency", value: "< 400ms" },
+                  { label: "Sources", value: "2,847" },
+                  { label: "Accuracy", value: "99.97%" },
+                ].map((stat, i) => (
                   <div
-                    key={row.entity}
-                    className={`grid grid-cols-4 px-4 py-2.5 ${
-                      i < tableRows.length - 1
-                        ? "border-b border-border"
-                        : ""
+                    key={stat.label}
+                    className={`px-4 py-3 ${
+                      i < 3 ? "border-r border-border" : ""
                     }`}
                   >
-                    <span className="text-[12px] font-medium text-text-primary">
-                      {row.entity}
-                    </span>
-                    <span
-                      className={`text-[12px] font-mono ${
-                        row.status === "Computed"
-                          ? "text-green-600"
-                          : row.status === "Processing"
-                          ? "text-accent"
-                          : "text-text-secondary"
-                      }`}
-                    >
-                      {row.status}
-                    </span>
-                    <span
-                      className={`text-[12px] font-mono ${
-                        row.delta.startsWith("+")
-                          ? "text-accent"
-                          : row.delta.startsWith("-")
-                          ? "text-text-secondary"
-                          : "text-text-secondary"
-                      }`}
-                    >
-                      {row.delta}
-                    </span>
-                    <span className="text-[12px] font-mono text-text-secondary">
-                      {row.time}
-                    </span>
+                    <p className="text-[12px] font-mono uppercase text-text-secondary tracking-wider">
+                      {stat.label}
+                    </p>
+                    <p className="mt-0.5 text-[18px] font-bold tracking-tight text-text-primary">
+                      {stat.value}
+                    </p>
                   </div>
                 ))}
               </div>

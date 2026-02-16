@@ -66,7 +66,7 @@ export default function FinalCTA() {
             className="lg:col-span-5 border border-border"
           >
             <div className="px-6 py-4 border-b border-border">
-              <span className="text-[11px] font-mono font-medium tracking-widest uppercase text-text-secondary">
+              <span className="text-[12px] font-mono font-medium tracking-widest uppercase text-text-secondary">
                 Platform Summary
               </span>
             </div>
