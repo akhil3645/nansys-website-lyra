@@ -83,7 +83,7 @@ export default function EnterpriseControls() {
   return (
     <section id="enterprise" className="relative border-b border-border overflow-hidden">
       {/* Abstract background animation */}
-      <div className="absolute right-[-60px] bottom-[-60px] w-[480px] h-[480px] pointer-events-none opacity-50">
+      <div className="absolute right-[-60px] bottom-[-60px] w-[480px] h-[480px] pointer-events-none opacity-75">
         <AbstractPulseField />
       </div>
 

@@ -7,7 +7,7 @@ export default function FinalCTA() {
   return (
     <section id="cta" className="relative border-b border-border overflow-hidden">
       {/* Background geometric animation */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] opacity-[0.06] pointer-events-none">
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] opacity-[0.12] pointer-events-none">
         <GeometricCTAAnimation />
       </div>
 

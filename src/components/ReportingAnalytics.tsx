@@ -30,7 +30,7 @@ export default function ReportingAnalytics() {
   return (
     <section id="analytics" className="relative bg-bg-alt border-b border-border overflow-hidden">
       {/* Abstract background animation */}
-      <div className="absolute right-[-50px] top-[40px] w-[550px] h-[400px] pointer-events-none opacity-70">
+      <div className="absolute right-[-50px] top-[40px] w-[550px] h-[400px] pointer-events-none opacity-95">
         <AbstractWaveGrid />
       </div>
 

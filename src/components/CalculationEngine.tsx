@@ -47,7 +47,7 @@ export default function CalculationEngine() {
   return (
     <section id="engine" className="relative bg-bg-alt border-b border-border overflow-hidden">
       {/* Abstract background animation */}
-      <div className="absolute right-[-100px] top-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none opacity-60">
+      <div className="absolute right-[-100px] top-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none opacity-90">
         <AbstractOrbit />
       </div>
 

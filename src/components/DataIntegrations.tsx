@@ -37,7 +37,7 @@ export default function DataIntegrations() {
   return (
     <section id="integrations" className="relative border-b border-border overflow-hidden">
       {/* Abstract background animation */}
-      <div className="absolute left-[-80px] top-[60%] -translate-y-1/2 w-[450px] h-[450px] pointer-events-none opacity-50">
+      <div className="absolute left-[-80px] top-[60%] -translate-y-1/2 w-[450px] h-[450px] pointer-events-none opacity-75">
         <AbstractHexRing />
       </div>
 
